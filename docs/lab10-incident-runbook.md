@@ -21,11 +21,23 @@ Before Incident Simulation:
 - Driver: Kyla Chua
 - Reviewer: Iris Claire D. Solano (assigned Laboratory 10 reviewer)
 
-After Role Exchange (exchange not yet confirmed by the partners):
-- Driver: to be confirmed
-- Reviewer: to be confirmed
-- Incident Responder: to be confirmed
-- Communication and Evidence Owner: to be confirmed
+After Role Exchange (PROPOSED - the exchange has NOT been confirmed or performed yet):
+- Driver: Iris Claire D. Solano
+- Reviewer: Kyla Chua
+- Incident Responder: Iris Claire D. Solano (driver)
+- Communication and Evidence Owner: Kyla Chua (reviewer)
+
+Role activities after the exchange:
+- Driver (Iris): record the current DB_PORT and time, change DB_PORT 3306 to 3399,
+  run `php artisan config:clear`, run the monitoring script, restore DB_PORT 3306,
+  clear the cache again and verify recovery.
+- Reviewer (Kyla): confirm port 3399 is unused and the starting records exist, keep
+  the time log, check each result against the expected output, confirm no test writes
+  happen during the incident, capture screenshots and verify the restore.
+- Both: send and acknowledge the incident and recovery notifications.
+
+Do not record the exchange as done until both partners confirm it.
+The final GitHub reviewer remains Iris.
 
 The partners must exchange responsibilities before
 performing the incident simulation.
