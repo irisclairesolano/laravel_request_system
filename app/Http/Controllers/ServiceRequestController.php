@@ -8,6 +8,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class ServiceRequestController extends Controller
 {
@@ -56,6 +58,13 @@ class ServiceRequestController extends Controller
             'status' => 'pending',
         ])->refresh();
 
+        Log::info('request.created', [
+            'timestamp' => now()->toIso8601String(),
+            'request_id' => (string) Str::uuid(),
+            'record_id' => $serviceRequest->id,
+            'outcome' => 'success',
+        ]);
+
         if ($request->expectsJson()) {
             return response()->json($serviceRequest, 201);
         }
@@ -84,6 +93,12 @@ class ServiceRequestController extends Controller
         ]);
 
         $serviceRequest->update(['status' => $validated['status']]);
+        Log::info('request.status_updated', [
+            'timestamp' => now()->toIso8601String(),
+            'request_id' => (string) Str::uuid(),
+            'record_id' => $serviceRequest->id,
+            'outcome' => 'success',
+        ]);
 
         if ($request->expectsJson()) {
             return response()->json($serviceRequest);

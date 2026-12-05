@@ -3,6 +3,27 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceRequestController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
+
+Route::get('/health/live', function () {
+    return response()->json([
+        'status' => 'alive',
+    ], 200);
+})->name('health.live');
+
+Route::get('/health/ready', function () {
+    try {
+        DB::select('SELECT 1');
+
+        return response()->json([
+            'status' => 'ready',
+        ], 200);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'status' => 'not_ready',
+        ], 503);
+    }
+})->name('health.ready');
 
 Route::get('/', function () {
     return view('welcome');
