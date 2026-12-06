@@ -1,4 +1,4 @@
-# Laboratory 10 - Corrective Action Backlog
+﻿# Laboratory 10 - Corrective Action Backlog
 
 Local backlog (no external GitHub issue or project board was created). Owners are
 placeholders until the partners confirm them.
@@ -9,4 +9,5 @@ placeholders until the partners confirm them.
 | LAB10-002 | Duplicate-alert suppression works only inside one script run | Store alert state in a small local state file so suppression continues across runs until recovery | Driver (name TBD) | Medium | Two separate runs during one outage show one ALERT; a RECOVERY line clears the state | Open |
 | LAB10-003 | Runbook still has placeholder partner names and responder | Fill in real names and responder; export `RESPONDER` from them | Both partners | High | No `[Partner ...]` text remains in `docs/lab10-incident-runbook.md` | Open |
 | LAB10-004 | Monitor URL and port are hard-coded in `scripts/health-check.sh` | Allow `URL` to be set by environment variable with the current value as default | Reviewer (name TBD) | Low | Script runs against another port without editing the file | Open |
-| LAB10-005 | During the outage readiness timed out (curl 5 s, HTTP 000) instead of returning a quick 503 | Investigate `DB_CONNECT_TIMEOUT` versus the checker 5 s limit so readiness returns 503 promptly | Driver (name TBD) | Medium | With port 3399, `/health/ready` returns 503 within 5 s | Open |
+| LAB10-005 | During the outage readiness timed out (curl 5 s, HTTP 000) instead of returning a quick 503 | Investigate `DB_CONNECT_TIMEOUT` versus the checker 5 s limit so readiness returns 503 promptly | Driver (name TBD) | Medium | With port 3399, `/health/ready` returns 503 within 5 s | Cause found (Windows refused-connection delay x Laravel retries = 8.4 s). Fix in `routes/web.php`: 503 in 2.4 s on a temporary test server. Re-check in the next controlled exercise |
+

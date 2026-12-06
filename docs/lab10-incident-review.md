@@ -1,4 +1,4 @@
-# Laboratory 10 - Blameless Incident Review
+﻿# Laboratory 10 - Blameless Incident Review
 
 Status: DRAFT for partner review. Times are PHT (UTC+8) on December 5, 2026. Entries marked
 **UNVERIFIED** have no recoverable evidence and must be completed by the partners from their
@@ -54,8 +54,13 @@ involved (isolated local lab).
   after each `.env` change; alert suppression exists only inside one checker run; the
   runbook still contains placeholder partner names; incident evidence was not saved to a file
   at the time (LAB10-001).
-- Readiness returned a timeout instead of a fast 503, so the connect timeout setting may
-  need tuning (see backlog).
+- Readiness timeout (investigated 2026-12-06): the readiness route already caught the database
+  error and returned a generic 503. Measured on a separate temporary server with port 3399, the
+  original route answered 503 after 8.4 s. A single connection attempt takes about 2 s on Windows
+  because a refused connection is slow, and Laravel retries refused connections twice (connector and
+  query level), so about 4 attempts = 8 s, longer than the 5 s checker limit. That is why the checker saw a timeout.
+  Fix: the readiness route now makes one direct PDO attempt for MySQL. In the same test it returned 503
+  after 2.4 s, and 200 after 0.36 s with port 3306. The original incident results are unchanged.
 
 ## 6. Later verification
 
@@ -80,3 +85,4 @@ Assigned reviewer: Iris Claire D. Solano (repository owner `irisclairesolano`).
 Reviewer approval: PENDING (no genuine approval yet).
 Role exchange before the incident: not confirmed.
 Reviewed commit SHA: pending approval.
+
