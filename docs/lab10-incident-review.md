@@ -83,6 +83,32 @@ See `docs/lab10-backlog.md` (LAB10-001 to LAB10-005).
 
 Assigned reviewer: Iris Claire D. Solano (repository owner `irisclairesolano`).
 Reviewer approval: PENDING (no genuine approval yet).
-Role exchange before the incident: not confirmed.
+Role exchange: corrected assignment is Driver Kyla Chua, Reviewer Iris. Not yet confirmed by both partners; the original incident was not run under the exchanged roles.
 Reviewed commit SHA: pending approval.
 
+
+
+## 10. Additional controlled incident exercise (2026-12-06) - separate from the original incident
+
+Roles confirmed by Kyla Chua and Iris on 2026-12-06 (exact time not recorded): Driver Kyla Chua,
+Reviewer Iris Claire D. Solano, Incident Responder Kyla Chua, Communication and Evidence Owner Iris.
+These roles apply to this exercise only, not to the original incident of 2026-12-05.
+
+| Time (PHT, 2026-12-06) | Event | Result |
+|---|---|---|
+| 08:40:59 | Pre-checks | branch lab10-monitoring, HEAD 95c1ac8, DB_PORT=3306, database laravel_request_lab10, port 3399 unused (TcpTestSucceeded False), MON-LAB-10 and MON-RECOVERY-10 present, live 200, ready 200 |
+| 08:41:41 | Containment started (Kyla confirmed: no test creates or admin status updates). DB_PORT changed 3306 to 3399 | `.env` shows DB_PORT=3399 |
+| 08:41:42 | `php artisan config:clear` | cache cleared |
+| 08:41:56 | Detection: liveness 200 (0.36 s); readiness 503 `not_ready` in 2.30 s | readiness correction verified (within the 5 s monitor timeout) |
+| 08:42:12 - 08:42:23 | Monitoring run, 3 checks | all HTTP 503 (about 2.28 s each); ONE alert at 08:42:17 after 2 failures; check 3 raised no second alert (suppression works inside one run); availability 0%, error rate 100% |
+| after 08:42:23, before 08:51:41 | Partner notification by chat message to Iris | Sent and acknowledged according to Kyla; exact times not recorded; no screenshot |
+| 08:51:41 | DB_PORT restored to 3306 and `config:clear` | `.env` shows DB_PORT=3306 |
+| 08:51:56 | Recovery checks | live 200 (0.35 s), ready 200 (0.22 s) |
+| 08:52:03, 08:52:08 | Two-check monitoring | both HTTP 200 (0.281 s, 0.317 s); availability 100%, error rate 0%, latency compliance 100%, both SLOs PASS |
+| 08:52:29 | Records verified; writes may resume | MON-LAB-10 (ID 1) and MON-RECOVERY-10 (ID 2) present and approved, no duplicates |
+| after recovery | Regression tests (SQLite in memory) | 46 passed, 189 assertions |
+
+Not yet done: recovery notification to Iris (to be sent by Kyla); Iris's own confirmation of the
+notification, the roles and the containment; pull request review.
+The original-incident limits are unchanged (edit time after 17:17:22 and before 20:12:47; restore
+between 20:14:15 and 20:17:04; readiness timed out then).

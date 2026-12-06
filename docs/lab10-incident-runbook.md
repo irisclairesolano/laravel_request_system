@@ -1,4 +1,4 @@
-
+﻿
 # Laboratory 10 - Incident Response Runbook
 
 ## 1. Service Information
@@ -17,25 +17,24 @@
 
 ## 2. Assigned Responsibilities
 
-Before Incident Simulation:
-- Driver: Kyla Chua
-- Reviewer: Iris Claire D. Solano (assigned Laboratory 10 reviewer)
-
-After Role Exchange (PROPOSED - the exchange has NOT been confirmed or performed yet):
+Before Incident Simulation (original arrangement; Kyla/Iris order to be confirmed by the partners):
 - Driver: Iris Claire D. Solano
 - Reviewer: Kyla Chua
-- Incident Responder: Iris Claire D. Solano (driver)
-- Communication and Evidence Owner: Kyla Chua (reviewer)
+
+After Role Exchange (CORRECTED assignment; the exchange is NOT yet confirmed or performed):
+- Driver: Kyla Chua
+- Reviewer: Iris Claire D. Solano (also the final GitHub reviewer)
+- Incident Responder: Kyla Chua (driver)
+- Communication and Evidence Owner: Iris Claire D. Solano (reviewer)
 
 Role activities after the exchange:
-- Driver (Iris): record the current DB_PORT and time, change DB_PORT 3306 to 3399,
+- Driver (Kyla): record the current DB_PORT and time, change DB_PORT 3306 to 3399,
   run `php artisan config:clear`, run the monitoring script, restore DB_PORT 3306,
   clear the cache again and verify recovery.
-- Reviewer (Kyla): confirm port 3399 is unused and the starting records exist, keep
+- Reviewer (Iris): confirm port 3399 is unused and the starting records exist, keep
   the time log, check each result against the expected output, confirm no test writes
-  happen during the incident, capture screenshots and verify the restore.
+  happen during the incident, review the screenshots and verify the restore.
 - Both: send and acknowledge the incident and recovery notifications.
-
 Do not record the exchange as done until both partners confirm it.
 The final GitHub reviewer remains Iris.
 
@@ -210,3 +209,8 @@ blameless incident review containing:
 The purpose of the review is to improve system reliability
 and incident response procedures without blaming
 individual team members.
+
+
+## 13. Exercise log
+The additional controlled exercise of 2026-12-06 (driver Kyla Chua, reviewer Iris) is recorded in docs/lab10-incident-review.md section 10.
+
