@@ -1,6 +1,6 @@
 # Laboratory 11 - Technical Review Summary
 
-Prepared by the automation assistant from actual command results (not a student approval).
+Assistant-supported technical review prepared from actual command results. It is not Kyla's personal reviewer decision and not Iris's GitHub approval.
 
 | Area | Result |
 |---|---|
@@ -14,16 +14,18 @@ Prepared by the automation assistant from actual command results (not a student 
 | Frontend build | PASS - `vite build`, 59 modules, built in 3.52 s |
 | Monitoring | PASS - 20/20 HTTP 200 on 8001, 100% availability, 0% errors, 100% latency compliance |
 | Security | PASS - no key, password, dump or `.env` in the repo changes |
-| Readiness checklist | 17 PASS, 1 FAIL (no automated backup), 6 UNVERIFIED |
+| Supplementary timed recovery | PASS - 12:23:24 to 12:23:40 (16 s), all required checks including cross-student, unauthorized PATCH and record unchanged, new empty `lab11_restore_timed` |
+| Readiness checklist | 19 PASS, 2 NOT IMPLEMENTED (optional), 1 UNVERIFIED (historical), 2 PENDING (human decisions), 0 mandatory FAIL |
 
 Findings and limits
-1. The 7 min 15 s timer ended before the cross-student HTTP and real unauthorized PATCH tests; these were done
-   afterwards (supplementary) and are labelled so.
+1. The original 7 min 15 s timer ended before the cross-student HTTP and real unauthorized PATCH tests. Those tests
+   were then repeated inside a second complete timed run (16 s) on a new empty database; both results are kept.
 2. A real unauthorized request by Student 2 returns 404 instead of 403 because other students' records are
    hidden; this is intended behaviour.
 3. Several keystroke batches landed in other windows (browser) during automation; they were repeated in the
    correct terminal and no repository or database data was affected.
-4. Backup schedule, retention, encryption and an off-machine copy are proposals only.
+4. Backup schedule, retention, encryption and an off-machine copy are proposals or optional improvements, not implemented.
+5. `/health/ready` checks only that the database accepts a connection; it answers 200 on an empty database.
 
 Recommended decision: **Proceed** to Kyla's lab review and then Iris's GitHub review, with corrective actions
 LAB11-001 to LAB11-005 tracked in `docs/lab11-operational-readiness.md`.

@@ -30,3 +30,14 @@ Possible bottleneck: the login POST (0.72 s) and the request list (0.43 s) are t
 500 ms target. Password hashing (bcrypt) is deliberately slow, and the list performs a database query plus
 rendering with the PHP built-in development server (single process). A cold first request was also the slowest
 readiness check (0.459 s). With more data, an index on `requests.user_id` and pagination (already used) matter.
+
+## Supplementary complete timed recovery (12:23:24 - 12:23:40)
+| Measure | Value |
+|---|---|
+| Target database | new empty `lab11_restore_timed`, application instance on port 8002 |
+| Timer | started immediately before the restore command, stopped after all required checks |
+| **Recovery interval** | **16 s** (scripted HTTP checks, prepared environment) |
+| Potential data-loss window | 2 h 24 min 46 s (09:58:38 to 12:23:24) |
+| Targets | RTO 15 min met; RPO 24 h met |
+The original 7 min 15 s measurement is kept as the official manual end-to-end figure. The second run includes
+the cross-student request, the real unauthorized PATCH requests and the unchanged-record check inside the timer.
