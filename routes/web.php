@@ -3,6 +3,41 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceRequestController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
+
+Route::get('/health/live', function () {
+    return response()->json([
+        'status' => 'alive',
+    ], 200);
+})->name('health.live');
+
+Route::get('/health/ready', function () {
+    try {
+        $connection = config('database.connections.' . config('database.default'));
+
+        if (($connection['driver'] ?? null) === 'mysql') {
+            // One direct attempt. Laravel retries refused connections on its own,
+            // which made the readiness check take about 8 seconds on Windows.
+            $pdo = new \PDO(
+                sprintf('mysql:host=%s;port=%s;dbname=%s', $connection['host'], $connection['port'], $connection['database']),
+                $connection['username'],
+                $connection['password'],
+                [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_TIMEOUT => (int) env('DB_CONNECT_TIMEOUT', 3)]
+            );
+            $pdo->query('SELECT 1');
+        } else {
+            DB::select('SELECT 1');
+        }
+
+        return response()->json([
+            'status' => 'ready',
+        ], 200);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'status' => 'not_ready',
+        ], 503);
+    }
+})->name('health.ready');
 
 Route::get('/', function () {
     return view('welcome');
