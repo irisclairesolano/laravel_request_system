@@ -1,7 +1,7 @@
 
 #!/usr/bin/env bash
 
-URL="http://127.0.0.1:8000/health/ready"
+URL="${URL:-http://127.0.0.1:8000/health/ready}"
 SERVICE="Laravel Request System"
 RESPONDER="${RESPONDER:-Assigned Lab10 Responder}"
 
